@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package gateway.v1;
+
+service AsrGateway {
+  rpc StreamingRecognize(stream AudioRequest) returns (stream TranscriptResponse);
+}
+
+service TtsGateway {
+  rpc StreamingSynthesize(stream TtsRequest) returns (stream AudioResponse);
+}
+
+message AudioRequest {
+  string session_id = 1;
+  string provider = 2;
+  string language = 3;
+  string audio_format = 4;
+  int32 sample_rate = 5;
+  bytes audio = 6;
+  bool end_of_stream = 7;
+}
+
+message TranscriptResponse {
+  string session_id = 1;
+  string provider = 2;
+  string type = 3;
+  string text = 4;
+  int32 latency_ms = 5;
+}
+
+message TtsRequest {
+  string session_id = 1;
+  string provider = 2;
+  string voice = 3;
+  string audio_format = 4;
+  string text = 5;
+  bool end_of_stream = 6;
+}
+
+message AudioResponse {
+  string session_id = 1;
+  string provider = 2;
+  string audio_format = 3;
+  bytes audio = 4;
+}
